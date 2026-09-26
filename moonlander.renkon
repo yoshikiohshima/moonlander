@@ -8,9 +8,9 @@
 "id":"2",
 "width":628.7378834165145,
 "x":-2528.8087860216083,
-"y":3103.1761336064587}],["7",{"height":7122.224254631893,
+"y":3103.1761336064587}],["7",{"height":7626.724091757029,
 "id":"7",
-"width":982.2626716492796,
+"width":1079.809072802428,
 "x":4368.593128390747,
 "y":3106.040256723329}],["13",{"height":786.6273658378875,
 "id":"13",
@@ -48,9 +48,9 @@
 "id":"196",
 "width":750.8188817779335,
 "x":1416.1267168388322,
-"y":2484.071643471922}],["197",{"height":7618.373736287312,
+"y":2484.071643471922}],["197",{"height":7752.693383675403,
 "id":"197",
-"width":820.088926899228,
+"width":826.3426014889073,
 "x":402.57973115899773,
 "y":3119.6924153834566}],["446",{"height":5443.07682754038,
 "id":"446",
@@ -64,11 +64,11 @@
 "id":"474",
 "width":581.5168839350215,
 "x":-396.3670209620325,
-"y":3119.576579863285}],["484",{"height":550.0360463784599,
+"y":3119.576579863285}],["484",{"height":607.6653468338195,
 "id":"484",
-"width":609.485503945704,
-"x":-1143.475798820618,
-"y":2534.5123066354668}],["772",{"height":118.69182275585277,
+"width":609.9596457357196,
+"x":-1143.9499406106336,
+"y":2476.8830061801073}],["772",{"height":118.69182275585277,
 "id":"772",
 "width":415.4099674804236,
 "x":4367.963404393074,
@@ -136,7 +136,8 @@
 "values":[["1","code"],["2","code"],["7","code"],["13","code"],["23","code"],["24","code"],["25","code"],["31","code"],["34","code"],["42","code"],["160","code"],["196","code"],["197","code"],["446","code"],["447","code"],["474","code"],["484","code"],["772","code"]]}},
 "windows":["1","2","7","13","23","24","25","31","34","42","160","196","197","446","447","474","484","772"],
 "zIndex":{"map":{"__map":true,
-"values":[["1",110],["2",111],["7",105],["13",123],["23",104],["24",116],["25",122],["31",108],["34",102],["42",106],["160",114],["196",121],["197",103],["446",117],["447",118],["474",119],["484",107],["772",100]]}}}
+"values":[["1",110],["2",111],["7",105],["13",123],["23",104],["24",116],["25",122],["31",108],["34",102],["42",106],["160",114],["196",121],["197",103],["446",117],["447",118],["474",119],["484",107],["772",100]]},
+"sorted":null}}
 {__codeMap: true, value: [[`1`, `const gameWidth = 800;
 const gameHeight = 450;
 const halfWidth = gameWidth/2;
@@ -328,7 +329,8 @@ function newLander(id) {
   console.log("new lander", id);
   const {mainScale, smallScale} = constants;
   const geometry = new THREE.PlaneGeometry(constants.landerScale, constants.landerScale);
-  const texture = new THREE.TextureLoader().load('textures/lander.png');
+  const data = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAAsTAAALEwEAmpwYAAAFyGlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNi4wLWMwMDIgNzkuMTY0NDg4LCAyMDIwLzA3LzEwLTIyOjA2OjUzICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjIuMCAoV2luZG93cykiIHhtcDpDcmVhdGVEYXRlPSIyMDIxLTAxLTA2VDE1OjU3OjM3KzAxOjAwIiB4bXA6TWV0YWRhdGFEYXRlPSIyMDIxLTAxLTA2VDE1OjU3OjM3KzAxOjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyMS0wMS0wNlQxNTo1NzozNyswMTowMCIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDo4NjdmZjQwMy04NWU0LTRhNDMtYWFlNi03MjQ0MjhiMjE1NmIiIHhtcE1NOkRvY3VtZW50SUQ9ImFkb2JlOmRvY2lkOnBob3Rvc2hvcDoyZDhkMjFhZS1jMDdkLThhNDItODIzYy1iMmQ0NGZlNGU5N2MiIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDowNGNkOWI2NS05ZjhhLTUxNGMtOTE1NS0zNDY3MmUwNDYyYTciIGRjOmZvcm1hdD0iaW1hZ2UvcG5nIiBwaG90b3Nob3A6Q29sb3JNb2RlPSIzIj4gPHhtcE1NOkhpc3Rvcnk+IDxyZGY6U2VxPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY3JlYXRlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDowNGNkOWI2NS05ZjhhLTUxNGMtOTE1NS0zNDY3MmUwNDYyYTciIHN0RXZ0OndoZW49IjIwMjEtMDEtMDZUMTU6NTc6MzcrMDE6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMi4wIChXaW5kb3dzKSIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6ODY3ZmY0MDMtODVlNC00YTQzLWFhZTYtNzI0NDI4YjIxNTZiIiBzdEV2dDp3aGVuPSIyMDIxLTAxLTA2VDE1OjU3OjM3KzAxOjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjIuMCAoV2luZG93cykiIHN0RXZ0OmNoYW5nZWQ9Ii8iLz4gPC9yZGY6U2VxPiA8L3htcE1NOkhpc3Rvcnk+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+luKssAAAAbNJREFUOI21kj9P20AYhx/HuSOGIBGiVkpYWimTGZOxcwdwbqWIoQsfgG+QtZ+gQ6R2qtShTJalrnyAMBbGqqoU/khJkCABWifHYB2xnbiVaPOTrPN7997vnrv3tchQp9PRAN1ud+66UsqaN5/LMnyqZk4xZEZpwmq1mogbjUbCY3GErVYrQdZsNoEpYZosLUP63wnzWQtZ1f2bFl/l9FvW6/U/GqT7cXGEvu9rgCAIAPA8j3hslJ43sSFNFCUIAl5P2vSGYHw8z0tsNv/16zbllSjPmM4YelYbsQTPV+F4OD1kHq0joDeEV6INZBjeh9EY2hFBZdefe72zz4r1tShXa4hX0TLv1/+ieLEOxQL0h5DPQd6G5b0Otm1TKpUQQnD6boNfY5A2/OhDOIlyn+34KKWsxyqvFmBwCzf38L0HYw2n51CpVCgWiwghGI1G3IXwcwDXd7DmQHklGmeu/HsMbz4m+9LddPX77S2klEghkVJycely8u0kkffpLVrEDa8OFblUi7ubrnYch/gXhiG1Wg1Ax01flmHwVU03f9hLvOuTdLgfeeSODtDh5F/toCAi0wdLq5t5V5A1ZwAAAABJRU5ErkJggg==";
+  const texture = new THREE.TextureLoader().load(data);
   const material = new THREE.MeshBasicMaterial({map: texture});
   material.transparent = true;
   const lander = new THREE.Mesh(geometry, material);

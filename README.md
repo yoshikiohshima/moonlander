@@ -1,6 +1,19 @@
-# Moonlander [[play here](https://tblazevic.github.io/moonlander)]
+# Multi User Moonlander [[play here](https://yoshikiohsima.github.io/moonlander)]
 
 ## Gameplay
+
+Anybody on the page goes into the same session. The first one who
+lands safely wins. When somebody wins or everybody crashes, the next
+round starts.
+
+The implementation is a port of the original JS version to the Renkon programming language. Then it was modified to support for multiple ships and other features, and then croquetified to make it a multi-player.
+
+The moonlander.renkon file has all implementation.
+
+Below is the original README.
+
+## Original README
+
 
 This game was inspired by [Lunar Lander](https://en.wikipedia.org/wiki/Lunar_Lander_(1979_video_game)).  
 The player controls lander rotation and thrusters in order to safely land on the surface.  
