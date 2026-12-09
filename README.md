@@ -1,4 +1,4 @@
-# Multi User Moonlander [[play here](https://yoshikiohsima.github.io/moonlander)]
+# Multi User Moonlander [[play here](https://yoshikiohshima.github.io/moonlander)]
 
 ## Gameplay
 
